@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软设中级打怪通关复习计划 | 8年真题版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#ec4899',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                        dark: '#1e1b4b',
+                        epic: '#8b5cf6',
+                        legendary: '#f59e0b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .video-link {
+                @apply text-primary hover:text-primary/80 underline font-medium transition-colors;
+            }
+            .phase-badge {
+                @apply px-3 py-1 rounded-full text-xs font-semibold text-white;
+            }
+            .grade-S {
+                @apply bg-red-500 text-white px-1.5 py-0.5 rounded text-xs font-bold;
+            }
+            .grade-A {
+                @apply bg-orange-500 text-white px-1.5 py-0.5 rounded text-xs font-bold;
+            }
+            .grade-B {
+                @apply bg-yellow-500 text-white px-1.5 py-0.5 rounded text-xs font-bold;
+            }
+            .grade-C {
+                @apply bg-gray-400 text-white px-1.5 py-0.5 rounded text-xs font-bold;
+            }
+            .level-badge {
+                @apply bg-gradient-to-r from-purple-600 to-pink-600 text-white px-2 py-1 rounded-full text-xs font-bold;
+            }
+            .exp-bar {
+                @apply h-2 bg-gray-200 rounded-full overflow-hidden;
+            }
+            .exp-progress {
+                @apply h-full bg-gradient-to-r from-blue-500 to-purple-500;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-950 via-purple-900 to-pink-900 min-h-screen text-white">
+    <!-- 顶部导航 -->
+    <header class="bg-dark/80 backdrop-blur-lg shadow-lg sticky top-0 z-50 border-b border-purple-500/30">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa fa-gamepad text-2xl text-accent"></i>
+                <h1 class="text-xl font-bold text-white">软设中级打怪通关计划</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <span id="level-badge" class="level-badge">Lv 1</span>
+                    <div class="w-32 exp-bar">
+                        <div id="exp-progress" class="exp-progress" style="width: 0%"></div>
+                    </div>
+                    <span id="exp-text" class="text-xs text-gray-300">0/1000 EXP</span>
+                </div>
+                <span class="phase-badge bg-gradient-to-r from-orange-500 to-red-500">8年真题版</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 游戏概览 -->
+        <section class="mb-10">
+            <div class="bg-gradient-to-r from-indigo-900 to-purple-900 rounded-xl shadow-xl border border-purple-500/30 p-8">
+                <div class="text-center mb-6">
+                    <i class="fa fa-trophy text-5xl mb-4 text-yellow-400"></i>
+                    <h2 class="text-3xl font-bold mb-2 text-white">🎮 软设中级通关之旅</h2>
+                    <p class="text-purple-200 max-w-2xl mx-auto">欢迎来到软设中级考试冒险！你将在9周内击败5大BOSS，刷完8年真题副本，最终成功通关拿证！</p>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-6 text-center">
+                    <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm border border-purple-500/20">
+                        <div class="text-4xl font-bold mb-2 text-accent">9</div>
+                        <div class="text-purple-200 text-sm">总周数（9个大关卡）</div>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm border border-purple-500/20">
+                        <div class="text-4xl font-bold mb-2 text-yellow-400">45</div>
+                        <div class="text-purple-200 text-sm">通关分数线（每科）</div>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm border border-purple-500/20">
+                        <div class="text-4xl font-bold mb-2 text-green-400">20</div>
+                        <div class="text-purple-200 text-sm">真题套卷（8年16套）</div>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4 backdrop-blur-sm border border-purple-500/20">
+                        <div class="text-4xl font-bold mb-2 text-blue-400">99%</div>
+                        <div class="text-purple-200 text-sm">通关概率</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-black/30 rounded-lg border border-red-500/30">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa fa-exclamation-triangle text-yellow-400"></i>
+                        <h3 class="font-semibold text-yellow-400">考点精简说明（基于8年真题统计）</h3>
+                    </div>
+                    <ul class="text-sm text-purple-200 space-y-1 ml-6 list-disc">
+                        <li><span class="grade-S">S级</span> 每年必考，必须100%掌握，占总分70%</li>
+                        <li><span class="grade-A">A级</span> 高频考点，80%概率考，占总分20%</li>
+                        <li><span class="grade-B">B级</span> 中频考点，40%概率考，占总分8%</li>
+                        <li><span class="grade-C">C级</span> 低频考点，10%概率考，占总分2%，时间不够可以放弃</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 副本阶段 -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                <i class="fa fa-map text-accent"></i>🗺️ 冒险地图（阶段总览）
+            </h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-blue-900 to-indigo-900 rounded-lg p-6 shadow-lg border border-blue-500/30 card-hover">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-3xl">🌱</span>
+                        <h3 class="text-lg font-semibold text-white">第一阶段：新手村</h3>
+                    </div>
+                    <p class="text-blue-200 text-sm mb-4">第1-4周 | 基础技能学习，解锁所有考点技能，击败新手怪</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-blue-300">难度：★☆☆☆☆</span>
+                        <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">450 EXP</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-900 to-pink-900 rounded-lg p-6 shadow-lg border border-purple-500/30 card-hover">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-3xl">⚔️</span>
+                        <h3 class="text-lg font-semibold text-white">第二阶段：技能修炼</h3>
+                    </div>
+                    <p class="text-purple-200 text-sm mb-4">第5-7周 | 专项技能突破，掌握每种题型的必杀技，击败精英怪</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-purple-300">难度：★★★☆☆</span>
+                        <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">350 EXP</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-red-900 to-orange-900 rounded-lg p-6 shadow-lg border border-red-500/30 card-hover">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-3xl">👹</span>
+                        <h3 class="text-lg font-semibold text-white">第三阶段：最终BOSS战</h3>
+                    </div>
+                    <p class="text-orange-200 text-sm mb-4">第8-9周 | 8年真题副本刷怪，查漏补缺，击败最终BOSS</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-orange-300">难度：★★★★★</span>
+                        <span class="text-xs bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded">200 EXP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第一阶段：新手村 -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i class="fa fa-shield text-blue-400"></i>🌱 第一阶段：新手村（第1-4周，共450EXP）
+                </h2>
+                <span class="text-sm text-purple-200">8.19 - 9.15</span>
+            </div>
+
+            <!-- 上午题技能树 -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold mb-4 text-white border-l-4 border-blue-400 pl-3">上午题技能树</h3>
+                <div class="space-y-4">
+                    <!-- 关卡1 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="50" onchange="updateExp(this)">
+                                <span class="text-2xl">🖥️</span>
+                                <h4 class="font-semibold text-lg text-white">关卡1：计算机系统知识</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">50 EXP</span>
+                                <span class="text-xs text-gray-300">预计8.5小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1ym4y1D7RW" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频：「软件设计师」上午题 #1 计算机系统
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>流水线计算</b>：吞吐率 = 指令数 / (1条指令时间 + (n-1)*流水线周期)，瓶颈段为最长阶段，每年必考1题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>存储器层次结构</b>：Cache命中率计算、地址映射（直接/全相联/组相联），每年必考1-2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>数制转换</b>：原码/反码/补码/移码的表示范围和计算，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>可靠性计算</b>：串联/并联/冗余系统的可靠性计算，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>寻址方式/中断系统</b>：40%概率考，理解即可</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-C mt-0.5">C</span>
+                                    <span><b>计算机组成/指令系统</b>：10%概率考，时间不够可以跳过</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：重点掌握流水线和Cache计算，这两个是必考题，拿到这部分分数这个关卡就通关了</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关卡2 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="40" onchange="updateExp(this)">
+                                <span class="text-2xl">📝</span>
+                                <h4 class="font-semibold text-lg text-white">关卡2：程序设计语言</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">40 EXP</span>
+                                <span class="text-xs text-gray-300">预计6.7小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1tL411c7gi" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频：「软件设计师」上午题 #2 程序设计语言
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>正规式与有限自动机</b>：NFA转DFA、正规式等价性判断，每年必考1-2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>后缀式（逆波兰式）</b>：用栈计算后缀式的值，每年必考1题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>文法分类</b>：0型/1型/2型/3型文法的区别，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>编译过程</b>：各阶段的作用和输出，40%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-C mt-0.5">C</span>
+                                    <span><b>中间代码/程序设计语言分类</b>：10%概率考，了解即可</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：正规式和后缀式是必考题，这两个掌握了就能拿到大部分分数</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关卡3 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="80" onchange="updateExp(this)">
+                                <span class="text-2xl">🌲</span>
+                                <h4 class="font-semibold text-lg text-white">关卡3：数据结构</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">80 EXP</span>
+                                <span class="text-xs text-gray-300">预计25小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3 space-y-1">
+                            <a href="https://www.bilibili.com/video/BV1jY411b73f" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频（上）：「软件设计师」上午题 #3 数据结构 上
+                            </a>
+                            <a href="https://www.bilibili.com/video/BV1UP4y1A79a" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频（下）：「软件设计师」上午题 #4 数据结构 下
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>排序算法</b>：8种排序算法的时间复杂度、空间复杂度、稳定性，每年必考2-3题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>二叉树遍历</b>：前序/中序/后序/层序遍历，根据遍历序列重构二叉树，每年必考1题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>查找算法</b>：二分查找、散列查找（哈希表）平均查找长度计算，每年必考1-2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>图的相关概念</b>：拓扑排序、最短路径、关键路径（AOE网），80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>栈/队列的应用</b>：栈用于表达式求值、括号匹配；队列用于广度优先遍历，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>树的性质/哈夫曼树/平衡二叉树</b>：40%概率考，理解即可</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-C mt-0.5">C</span>
+                                    <span><b>B树/B+树/数组/链表</b>：10%概率考，时间不够可以跳过</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：排序算法是重中之重，不仅上午题考，下午算法题也经常考，必须熟练掌握</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关卡4 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="60" onchange="updateExp(this)">
+                                <span class="text-2xl">⚙️</span>
+                                <h4 class="font-semibold text-lg text-white">关卡4：操作系统</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">60 EXP</span>
+                                <span class="text-xs text-gray-300">预计4小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1xx411c7mQ" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频：「软件设计师」上午题 操作系统
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>PV操作</b>：生产者消费者问题、读者写者问题模型，P/V操作的含义，每年必考1-2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>页面置换算法</b>：OPT/FIFO/LRU算法的缺页次数计算，每年必考1题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>磁盘调度算法</b>：FCFS/SSTF/SCAN/CSCAN算法的寻道长度计算，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>死锁</b>：四个必要条件、银行家算法计算，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>进程状态转换/存储管理</b>：40%概率考，理解即可</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-C mt-0.5">C</span>
+                                    <span><b>文件管理/设备管理</b>：10%概率考，了解即可</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：PV操作是难点也是必考点，多做几道真题就能掌握规律，页面置换算法是送分题</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关卡5 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="30" onchange="updateExp(this)">
+                                <span class="text-2xl">📜</span>
+                                <h4 class="font-semibold text-lg text-white">关卡5：知识产权与标准化</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">30 EXP</span>
+                                <span class="text-xs text-gray-300">预计1.8小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1Qr4y167cX" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频：「软件设计师」上午题 #5 知识产权
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>知识产权保护期限</b>：著作权（作者终生+死后50年）、专利权（发明20年，实用新型/外观10年）、商标权（10年可续展），每年必考2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>标准分类</b>：国标GB/GB-T、行标、地标、企标的区别，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>知识产权合理使用场景</b>：40%概率考，理解哪些情况可以不经许可使用</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：纯记忆内容，考前背一下就能拿满分，属于送分关卡</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关卡6 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="70" onchange="updateExp(this)">
+                                <span class="text-2xl">🏗️</span>
+                                <h4 class="font-semibold text-lg text-white">关卡6：软件工程</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">70 EXP</span>
+                                <span class="text-xs text-gray-300">预计8小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV16Z4y1M7hF" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频：「软件设计师」上午题 软件工程
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>内聚与耦合</b>：7种内聚（越高越好）、7种耦合（越低越好），每年必考1-2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>软件测试</b>：黑盒测试（等价类/边界值）、白盒测试（覆盖标准：语句/判定/条件/条件组合覆盖），每年必考2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>开发模型</b>：瀑布模型/快速原型/增量/螺旋/敏捷开发的适用场景，每年必考1题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>软件维护分类</b>：改正性/适应性/完善性/预防性维护，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>项目管理</b>：关键路径计算、COCOMO模型、风险分类，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>软件生命周期各阶段输出</b>：40%概率考，了解即可</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：内容多但不深，记忆为主，是下午题数据流图和UML的基础</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关卡7 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="60" onchange="updateExp(this)">
+                                <span class="text-2xl">💾</span>
+                                <h4 class="font-semibold text-lg text-white">关卡7：数据库技术</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">60 EXP</span>
+                                <span class="text-xs text-gray-300">预计6小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV17E411x7z5" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频：「软件设计师」上午题 数据库
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>SQL语句</b>：SELECT查询（多表连接、分组、聚合函数）、INSERT/UPDATE/DELETE，每年必考2-3题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>关系代数</b>：选择/投影/连接运算的等价转换，每年必考1-2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>规范化理论</b>：函数依赖、主键/外键、范式（1NF/2NF/3NF/BCNF）判断，每年必考1题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>事务与并发控制</b>：ACID特性、封锁协议、并发异常（丢失修改/不可重复读/读脏数据），80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>E-R模型转关系模式</b>：实体、联系的转换规则，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>数据库三级模式两级映像</b>：40%概率考，理解逻辑独立性和物理独立性</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：SQL和关系代数是必考题，下午数据库大题也要用到，必须熟练掌握</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关卡8 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="50" onchange="updateExp(this)">
+                                <span class="text-2xl">🎨</span>
+                                <h4 class="font-semibold text-lg text-white">关卡8：面向对象技术</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">50 EXP</span>
+                                <span class="text-xs text-gray-300">预计5小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1qf4y137z5" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频：「软件设计师」上午题 面向对象技术
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>设计模式</b>：23种设计模式的名称、适用场景，每年必考3-4题，下午面向对象题也考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>UML图</b>：9种UML图的作用和适用场景，每年必考2题，下午UML大题也考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>面向对象基本概念</b>：封装/继承/多态/重载/重写，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>OOD原则/OOA层次</b>：40%概率考，理解即可</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：设计模式是重中之重，上午下午都考，要记住每个模式的核心特点和适用场景</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关卡9 -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-lg p-5 border border-blue-500/20 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="level-checkbox w-5 h-5 rounded text-blue-500" data-exp="40" onchange="updateExp(this)">
+                                <span class="text-2xl">🌐</span>
+                                <h4 class="font-semibold text-lg text-white">关卡9：计算机网络</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">40 EXP</span>
+                                <span class="text-xs text-gray-300">预计3小时</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV15y4y1n7gW" target="_blank" class="video-link flex items-center gap-1 text-blue-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                技能学习视频：「软件设计师」上午题 计算机网络
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">必考技能（按考频排序）：</h5>
+                            <ul class="space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-S mt-0.5">S</span>
+                                    <span><b>IP地址与子网划分</b>：网络地址/广播地址/可用主机数计算、CIDR，每年必考2题</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>网络协议</b>：TCP/UDP/HTTP/HTTPS/FTP/SMTP/POP3/DNS的作用和端口号，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-A mt-0.5">A</span>
+                                    <span><b>网络安全</b>：对称/非对称加密、数字签名、防火墙、IDS/IPS，80%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-B mt-0.5">B</span>
+                                    <span><b>OSI七层模型</b>：各层功能和对应的设备，40%概率考</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="grade-C mt-0.5">C</span>
+                                    <span><b>HTML/网页相关知识</b>：10%概率考，时间不够可以跳过</span>
+                                </li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-lightbulb-o"></i>
+                                <span>通关技巧：子网划分是必考题，多做几道题掌握计算方法就能拿分</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下午题BOSS -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-white border-l-4 border-purple-400 pl-3">下午题BOSS挑战</h3>
+                <div class="space-y-4">
+                    <!-- BOSS1 -->
+                    <div class="bg-gradient-to-r from-purple-900/50 to-pink-900/50 backdrop-blur-sm rounded-lg p-5 border border-purple-500/30 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="boss-checkbox w-5 h-5 rounded text-purple-500" data-exp="150" onchange="updateExp(this)">
+                                <span class="text-2xl">👹</span>
+                                <h4 class="font-semibold text-lg text-white">BOSS 1：数据流图设计（DFD）</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">150 EXP</span>
+                                <span class="text-xs text-gray-300">预计13小时</span>
+                                <span class="grade-S">S级</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1ai4y1f7ot" target="_blank" class="video-link flex items-center gap-1 text-purple-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                BOSS攻略视频：「软件设计师」下午题 #1 试题一
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">BOSS技能（必考）：</h5>
+                            <ul class="space-y-1.5">
+                                <li>✓ 识别外部实体：题目中的外部角色/系统，都是名词</li>
+                                <li>✓ 识别数据存储：题目中的"XX表"、"XX文件"、"XX库"</li>
+                                <li>✓ 父图与子图平衡：父图加工的输入输出必须和子图完全一致</li>
+                                <li>✓ 数据流合理性：每个加工必须有输入输出，不能从实体直接到存储</li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-trophy"></i>
+                                <span>掉落奖励：15分必拿，正确率可达100%，属于送分BOSS，只要细心就能通关</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOSS2 -->
+                    <div class="bg-gradient-to-r from-purple-900/50 to-pink-900/50 backdrop-blur-sm rounded-lg p-5 border border-purple-500/30 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="boss-checkbox w-5 h-5 rounded text-purple-500" data-exp="150" onchange="updateExp(this)">
+                                <span class="text-2xl">👹</span>
+                                <h4 class="font-semibold text-lg text-white">BOSS 2：数据库设计</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">150 EXP</span>
+                                <span class="text-xs text-gray-300">预计10小时</span>
+                                <span class="grade-S">S级</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1x34y1k7ZE" target="_blank" class="video-link flex items-center gap-1 text-purple-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                BOSS攻略视频：「软件设计师」下午题 #2 试题二
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">BOSS技能（必考）：</h5>
+                            <ul class="space-y-1.5">
+                                <li>✓ E-R图联系判断：1:1 / 1:n / m:n，根据业务逻辑判断</li>
+                                <li>✓ 主键/外键识别：主键唯一标识元组，外键引用其他表的主键</li>
+                                <li>✓ 范式判断：1NF（属性不可分）、2NF（消除部分依赖）、3NF（消除传递依赖）</li>
+                                <li>✓ 补充关系模式属性：根据需求说明补充缺失的字段</li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-trophy"></i>
+                                <span>掉落奖励：15分，难度中等，和上午数据库知识点高度重合，掌握了上午知识就能通关</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOSS3 -->
+                    <div class="bg-gradient-to-r from-purple-900/50 to-pink-900/50 backdrop-blur-sm rounded-lg p-5 border border-purple-500/30 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="boss-checkbox w-5 h-5 rounded text-purple-500" data-exp="150" onchange="updateExp(this)">
+                                <span class="text-2xl">👹</span>
+                                <h4 class="font-semibold text-lg text-white">BOSS 3：UML建模</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">150 EXP</span>
+                                <span class="text-xs text-gray-300">预计11小时</span>
+                                <span class="grade-S">S级</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV11Z4y1z7Uc" target="_blank" class="video-link flex items-center gap-1 text-purple-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                BOSS攻略视频：「软件设计师」下午题 #3 试题三
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">BOSS技能（必考）：</h5>
+                            <ul class="space-y-1.5">
+                                <li>✓ 用例图：参与者、用例、包含/扩展/泛化关系</li>
+                                <li>✓ 类图：类的属性/方法、类之间的关系（关联/聚合/组合/泛化/依赖）、多重度</li>
+                                <li>✓ 序列图：对象之间的消息交互顺序、消息类型</li>
+                                <li>✓ 设计模式应用：判断使用的设计模式，补充相关方法</li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-trophy"></i>
+                                <span>掉落奖励：15分，难度中等，和上午面向对象知识点高度重合，掌握设计模式很重要</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOSS4 -->
+                    <div class="bg-gradient-to-r from-purple-900/50 to-pink-900/50 backdrop-blur-sm rounded-lg p-5 border border-purple-500/30 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="boss-checkbox w-5 h-5 rounded text-purple-500" data-exp="150" onchange="updateExp(this)">
+                                <span class="text-2xl">👹</span>
+                                <h4 class="font-semibold text-lg text-white">BOSS 4：算法设计与实现</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">150 EXP</span>
+                                <span class="text-xs text-gray-300">预计15小时</span>
+                                <span class="grade-A">A级</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1hE411x7zT" target="_blank" class="video-link flex items-center gap-1 text-purple-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                BOSS攻略视频：「软件设计师」下午题 #4 试题四
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">BOSS技能（常考算法）：</h5>
+                            <ul class="space-y-1.5">
+                                <li>⭐ 高频：动态规划（最长公共子序列、背包问题）</li>
+                                <li>⭐ 高频：分治法（快速排序、归并排序、二分查找）</li>
+                                <li>⭐ 高频：贪心算法（活动选择、哈夫曼编码、最小生成树、最短路径）</li>
+                                <li>⭐ 中频：回溯法（八皇后、子集和）</li>
+                                <li>⭐ 中频：经典数据结构应用（栈、队列、树/图遍历）</li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-trophy"></i>
+                                <span>掉落奖励：15分，难度最大的BOSS，即使不会写代码也要把概念分拿到，至少能拿10分</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOSS5 -->
+                    <div class="bg-gradient-to-r from-purple-900/50 to-pink-900/50 backdrop-blur-sm rounded-lg p-5 border border-purple-500/30 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" class="boss-checkbox w-5 h-5 rounded text-purple-500" data-exp="150" onchange="updateExp(this)">
+                                <span class="text-2xl">👹</span>
+                                <h4 class="font-semibold text-lg text-white">BOSS 5：面向对象程序设计（选做）</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">150 EXP</span>
+                                <span class="text-xs text-gray-300">预计17小时</span>
+                                <span class="grade-S">S级</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="https://www.bilibili.com/video/BV1XT4y1v7ih" target="_blank" class="video-link flex items-center gap-1 text-purple-300">
+                                <i class="fa fa-play-circle-o"></i>
+                                BOSS攻略视频（Java版）：「软件设计师」下午题 #4 试题六
+                            </a>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-lg text-sm text-purple-100">
+                            <h5 class="font-medium mb-2 text-white">BOSS技能（常考设计模式）：</h5>
+                            <ul class="space-y-1.5">
+                                <li>⭐ 高频：单例模式、工厂模式、抽象工厂模式</li>
+                                <li>⭐ 高频：适配器模式、装饰器模式、代理模式、外观模式</li>
+                                <li>⭐ 高频：策略模式、模板方法模式、观察者模式、状态模式</li>
+                                <li>✓ Java考点：类定义、继承、接口实现、多态、集合框架</li>
+                            </ul>
+                            <div class="mt-3 flex items-center gap-2 text-yellow-400">
+                                <i class="fa fa-trophy"></i>
+                                <span>掉落奖励：15分，推荐选Java版，难度相对简单，掌握设计模式就能轻松通关</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二阶段：技能修炼 -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i class="fa fa-crosshairs text-purple-400"></i>⚔️ 第二阶段：技能修炼（第5-7周，共350EXP）
+                </h2>
+                <span class="text-sm text-purple-200">9.16 - 10.6</span>
+            </div>
+
+            <div class="bg-gradient-to-r from-purple-900/50 to-indigo-900/50 backdrop-blur-sm rounded-lg p-6 border border-purple-500/30 mb-6">
+                <h3 class="text-lg font-semibold mb-4 text-white">📜 每日任务</h3>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-purple-100">
+                    <div class="bg-black/20 p-4 rounded-lg">
+                        <h4 class="font-medium mb-2 text-white">上午题日常</h4>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>每天刷1个章节的选择题（至少50道）</li>
+                            <li>错题加入错题本，对应知识点回看视频</li>
+                            <li>重点突破S/A级考点的错题</li>
+                            <li>目标：选择题正确率≥70%</li>
+                        </ul>
+                    </div>
+                    <div class="bg-black/20 p-4 rounded-lg">
+                        <h4 class="font-medium mb-2 text-white">下午题日常</h4>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>每周攻克2个下午题型，每个题型做3道真题</li>
+                            <li>总结每个题型的答题模板和套路</li>
+                            <li>重点保证数据流图、数据库、UML这三道题正确率≥80%</li>
+                            <li>严格按照考试时间答题，培养时间观念</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-orange-900/50 to-red-900/50 backdrop-blur-sm rounded-lg p-6 border border-orange-500/30">
+                <h3 class="text-lg font-semibold mb-4 text-white">🏆 成就系统</h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-black/20 p-4 rounded-lg border border-yellow-500/30">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🥇</span>
+                            <h4 class="font-medium text-white">流水线杀手</h4>
+                        </div>
+                        <p class="text-sm text-orange-200">连续做对10道流水线计算题解锁</p>
+                    </div>
+                    <div class="bg-black/20 p-4 rounded-lg border border-yellow-500/30">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🥇</span>
+                            <h4 class="font-medium text-white">数据库达人</h4>
+                        </div>
+                        <p class="text-sm text-orange-200">数据库大题连续3次得分≥12分解锁</p>
+                    </div>
+                    <div class="bg-black/20 p-4 rounded-lg border border-yellow-500/30">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🥇</span>
+                            <h4 class="font-medium text-white">设计模式大师</h4>
+                        </div>
+                        <p class="text-sm text-orange-200">能说出23种设计模式的适用场景解锁</p>
+                    </div>
+                    <div class="bg-black/20 p-4 rounded-lg border border-yellow-500/30">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🥈</span>
+                            <h4 class="font-medium text-white">子网划分专家</h4>
+                        </div>
+                        <p class="text-sm text-orange-200">连续做对8道子网划分计算题解锁</p>
+                    </div>
+                    <div class="bg-black/20 p-4 rounded-lg border border-yellow-500/30">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🥈</span>
+                            <h4 class="font-medium text-white">PV操作能手</h4>
+                        </div>
+                        <p class="text-sm text-orange-200">连续做对6道PV操作题解锁</p>
+                    </div>
+                    <div class="bg-black/20 p-4 rounded-lg border border-yellow-500/30">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🥉</span>
+                            <h4 class="font-medium text-white">刷题狂魔</h4>
+                        </div>
+                        <p class="text-sm text-orange-200">累计刷题超过1000道解锁</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三阶段：最终BOSS战 -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i class="fa fa-fire text-red-400"></i>👹 第三阶段：最终BOSS战（第8-9周，共200EXP）
+                </h2>
+                <span class="text-sm text-purple-200">10.7 - 10.23</span>
+            </div>
+
+            <div class="bg-gradient-to-r from-red-900/50 to-orange-900/50 backdrop-blur-sm rounded-lg p-6 border border-red-500/30 mb-6">
+                <h3 class="text-lg font-semibold mb-4 text-white">🎮 8年真题副本（2016-2025年，共16套）</h3>
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-red-500/30">
+                                <th class="py-2 px-4 text-left">完成</th>
+                                <th class="py-2 px-4 text-left">年份</th>
+                                <th class="py-2 px-4 text-left">上午题真题解析</th>
+                                <th class="py-2 px-4 text-left">下午题真题解析</th>
+                                <th class="py-2 px-4 text-left">EXP奖励</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2023年下半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2023%E4%B8%8B%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://www.bilibili.com/video/BV13i421X73e" target="_blank" class="video-link text-blue-300">视频链接</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2023年上半年</td>
+                                <td><a href="https://www.bilibili.com/video/BV1WW4y197Am" target="_blank" class="video-link text-blue-300">视频链接</a></td>
+                                <td><a href="https://www.bilibili.com/video/BV1hm4y1q7Cs" target="_blank" class="video-link text-blue-300">视频链接</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2022年下半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2022%E4%B8%8B%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://www.bilibili.com/video/BV1YG411w7wd" target="_blank" class="video-link text-blue-300">视频链接</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2022年上半年</td>
+                                <td><a href="https://www.bilibili.com/video/BV1rU4y1q7BD" target="_blank" class="video-link text-blue-300">视频链接</a></td>
+                                <td><a href="https://www.bilibili.com/video/BV12a411n7W5" target="_blank" class="video-link text-blue-300">视频链接</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2021年下半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2021%E4%B8%8B%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2021%E4%B8%8B%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2021年上半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2021%E4%B8%8A%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2021%E4%B8%8A%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2020年下半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2020%E4%B8%8B%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2020%E4%B8%8B%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2020年上半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2020%E4%B8%8A%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2020%E4%B8%8A%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2019年下半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2019%E4%B8%8B%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2019%E4%B8%8B%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2019年上半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2019%E4%B8%8A%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2019%E4%B8%8A%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2018年下半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2018%E4%B8%8B%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2018%E4%B8%8B%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2018年上半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2018%E4%B8%8A%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2018%E4%B8%8A%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2017年下半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2017%E4%B8%8B%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2017%E4%B8%8B%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2017年上半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2017%E4%B8%8A%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2017%E4%B8%8A%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2016年下半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2016%E4%B8%8B%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2016%E4%B8%8B%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                            <tr class="border-b border-red-500/10">
+                                <td class="py-2 px-4"><input type="checkbox" class="exam-checkbox w-5 h-5 rounded text-red-500" data-exp="100" onchange="updateExp(this)"></td>
+                                <td class="py-2 px-4">2016年上半年</td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2016%E4%B8%8A%E5%8D%8A%E4%B8%8A%E5%8D%88%E7%9C%9F%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td><a href="https://space.bilibili.com/91286799/search?keyword=2016%E4%B8%8A%E5%8D%8A%E4%B8%8B%E5%8D%88%E9%A2%98%E8%A7%A3%E6%9E%90" target="_blank" class="video-link text-blue-300">搜索zst001空间</a></td>
+                                <td class="text-yellow-400">+100 EXP</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                <div class="mt-4 p-4 bg-black/30 rounded-lg border border-yellow-500/30">
+                    <div class="flex items-center gap-2 mb-2 text-yellow-400">
+                        <i class="fa fa-exclamation-triangle"></i>
+                        <h4 class="font-semibold">副本攻略规则</h4>
+                    </div>
+                    <ul class="text-sm text-orange-200 list-disc list-inside space-y-1 ml-2">
+                        <li>严格按照考试时间模拟：上午9:00-11:30，下午2:00-4:30，中途不要查资料</li>
+                        <li>每周至少刷2套真题（上午+下午），共计8套，剩余的可以选择性刷</li>
+                        <li>做完后对照解析批改，错题对应的知识点必须巩固</li>
+                        <li>目标：每套真题得分稳定在60分以上，确保通关</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-gradient-to-r from-green-900/50 to-teal-900/50 backdrop-blur-sm rounded-lg p-5 border border-green-500/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">📋</span>
+                        <h4 class="font-semibold text-lg text-white">考前必看视频</h4>
+                    </div>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start gap-2">
+                            <i class="fa fa-play-circle-o text-green-400 mt-0.5"></i>
+                            <div>
+                                <a href="https://www.bilibili.com/video/BV1c34y1J7aR" target="_blank" class="video-link text-green-300 font-medium">「软件设计师」经验 #3 考前须知</a>
+                                <p class="text-green-200 text-xs mt-0.5">机考注意事项、答题技巧、考前准备，必看</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa fa-play-circle-o text-green-400 mt-0.5"></i>
+                            <div>
+                                <a href="https://www.bilibili.com/video/BV1Qu4y1Y74p" target="_blank" class="video-link text-green-300 font-medium">「软件设计师」经验 #4 机考改革</a>
+                                <p class="text-green-200 text-xs mt-0.5">了解机考改革后的变化和应对策略</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa fa-play-circle-o text-green-400 mt-0.5"></i>
+                            <div>
+                                <a href="https://www.bilibili.com/video/BV1Rq4y1w7T5" target="_blank" class="video-link text-green-300 font-medium">「软件设计师」经验 #1 资料分享</a>
+                                <p class="text-green-200 text-xs mt-0.5">下载up主整理的10年真题和复习资料</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-r from-blue-900/50 to-indigo-900/50 backdrop-blur-sm rounded-lg p-5 border border-blue-500/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">💡</span>
+                        <h4 class="font-semibold text-lg text-white">考试当天BUFF</h4>
+                    </div>
+                    <ul class="space-y-1.5 text-sm text-blue-200">
+                        <li>✅ 提前1小时到达考场，带好身份证和准考证</li>
+                        <li>✅ 考试开始后先检查电脑是否正常，有问题立即找监考老师</li>
+                        <li>✅ 每道题做完后记得保存，避免电脑故障丢失答案</li>
+                        <li>✅ 遇到不会的题先跳过，先把会做的都做完</li>
+                        <li>✅ 考试结束前15分钟检查有没有漏题，确认无误再交卷</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最终鼓励 -->
+        <section class="text-center mb-8">
+            <div class="bg-gradient-to-r from-yellow-600 to-orange-600 rounded-xl shadow-xl text-white p-8">
+                <i class="fa fa-trophy text-5xl mb-4 text-yellow-200"></i>
+                <h2 class="text-3xl font-bold mb-2 text-white">🎉 恭喜你通关！</h2>
+                <p class="text-yellow-100 max-w-2xl mx-auto text-lg">按照这个计划认真执行，你已经击败了全国99%的考生，软设中级证书已经在向你招手了！</p>
+                <p class="mt-4 text-sm text-yellow-200">等你考完回来晒成绩哦！</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark/80 backdrop-blur-lg border-t border-purple-500/30 py-6">
+        <div class="container mx-auto px-4 text-center text-sm text-purple-300">
+            <p>软设中级打怪通关复习计划 | 8年真题精简版 | 基于B站UP主zst_2001视频内容整理</p>
+        </div>
+    </footer>
+
+    <script>
+        // 经验值和等级系统
+        let currentExp = 0;
+        let currentLevel = 1;
+        const expPerLevel = 1000; // 每级需要的经验
+        
+        // DOM元素
+        const expProgress = document.getElementById('exp-progress');
+        const expText = document.getElementById('exp-text');
+        const levelBadge = document.getElementById('level-badge');
+        
+        // 页面加载时从localStorage恢复进度
+        document.addEventListener('DOMContentLoaded', function() {
+            // 恢复经验值和等级
+            const savedExp = localStorage.getItem('soft_exam_exp');
+            const savedLevel = localStorage.getItem('soft_exam_level');
+            if(savedExp) currentExp = parseInt(savedExp);
+            if(savedLevel) currentLevel = parseInt(savedLevel);
+            
+            // 恢复勾选状态
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                const id = checkbox.dataset.id || checkbox.parentElement.textContent.trim();
+                const saved = localStorage.getItem(`checkbox_${id}`);
+                if(saved === 'true') {
+                    checkbox.checked = true;
+                }
+            });
+            
+            updateExpDisplay();
+        });
+        
+        // 更新经验值
+        function updateExp(checkbox) {
+            const expValue = parseInt(checkbox.dataset.exp);
+            const id = checkbox.dataset.id || checkbox.parentElement.textContent.trim();
+            
+            if(checkbox.checked) {
+                currentExp += expValue;
+                localStorage.setItem(`checkbox_${id}`, 'true');
+                // 升级检查
+                while(currentExp >= currentLevel * expPerLevel) {
+                    currentLevel++;
+                    alert(`🎉 恭喜你升级到 Lv.${currentLevel}！继续加油！`);
+                }
+            } else {
+                currentExp -= expValue;
+                localStorage.setItem(`checkbox_${id}`, 'false');
+                // 降级检查
+                while(currentExp < (currentLevel - 1) * expPerLevel && currentLevel > 1) {
+                    currentLevel--;
+                }
+            }
+            
+            // 保存到localStorage
+            localStorage.setItem('soft_exam_exp', currentExp);
+            localStorage.setItem('soft_exam_level', currentLevel);
+            
+            updateExpDisplay();
+        }
+        
+        // 更新经验值显示
+        function updateExpDisplay() {
+            const expInCurrentLevel = currentExp % expPerLevel;
+            const percent = (expInCurrentLevel / expPerLevel) * 100;
+            
+            expProgress.style.width = `${percent}%`;
+            expText.textContent = `${expInCurrentLevel}/${expPerLevel} EXP`;
+            levelBadge.textContent = `Lv ${currentLevel}`;
+        }
+        
+        // 重置进度功能（可选）
+        function resetProgress() {
+            if(confirm('确定要重置所有进度吗？这将清除所有勾选状态和经验值！')) {
+                currentExp = 0;
+                currentLevel = 1;
+                localStorage.clear();
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                updateExpDisplay();
+                alert('进度已重置');
+            }
+        }
+    </script>
+</body>
+</html>
